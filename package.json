@@ -1,0 +1,9 @@
+{
+  "name": "mi-joule",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test pruebas/*.test.js",
+    "start": "node servidor.js"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Mi Joule",
+  "short_name": "Mi Joule",
+  "lang": "es-CR",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#e9eff0",
+  "theme_color": "#e9eff0",
+  "icons": [
+    { "src": "iconos/icono-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "iconos/icono.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

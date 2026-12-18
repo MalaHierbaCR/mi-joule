@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mi Joule</title>
+  <meta name="theme-color" content="#e9eff0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1b20" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mi Joule">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="iconos/icono-180.png">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-vista="fuera">
+  <header>
+    <h1>Mi Joule</h1>
+    <span id="conexion" role="status">Sin conexión</span>
+  </header>
+
+  <p id="mensaje" role="alert" hidden></p>
+
+  <main>
+    <section id="sin-bluetooth" class="inicio" hidden>
+      <h2>Abrí esta página en Bluefy</h2>
+      <p>Safari y Chrome en iPhone no dejan que una página use Bluetooth. Bluefy es un navegador gratis que sí puede.</p>
+      <ol>
+        <li>Instalá Bluefy desde la App Store.</li>
+        <li>Copiá la dirección de esta página.</li>
+        <li>Pegala en Bluefy y guardala en favoritos.</li>
+      </ol>
+      <a class="boton principal" href="https://apps.apple.com/cr/app/bluefy-web-ble-browser/id1492822055">Instalar Bluefy</a>
+      <button type="button" class="boton" id="copiar-direccion">Copiar dirección</button>
+      <a class="enlace" href="?demo">Ver una demostración sin el Joule</a>
+    </section>
+
+    <section id="bienvenida" class="inicio" hidden>
+      <h2>Conectá tu Joule</h2>
+      <p>Enchufalo, ponelo en el agua y acercá el celular. Cerrá cualquier otra app que lo use: solo acepta una conexión a la vez.</p>
+      <button type="button" class="boton principal" id="conectar">Conectar</button>
+    </section>
+
+    <section id="esperando" class="inicio" hidden>
+      <h2>Conectando…</h2>
+      <p>Si aparece una lista, elegí tu Joule.</p>
+    </section>
+
+    <section id="apretar" class="inicio" hidden>
+      <div class="dibujo-boton" aria-hidden="true"></div>
+      <h2>Apretá el botón de arriba del Joule</h2>
+      <p>Tenés un minuto. Solo hace falta la primera vez.</p>
+    </section>
+
+    <section id="tanque" hidden>
+      <div id="agua" aria-hidden="true"></div>
+      <p id="fase"></p>
+      <p class="lectura"><span id="agua-temp">—</span><small>°C</small></p>
+      <p id="meta"></p>
+      <div id="reloj" hidden>
+        <p id="reloj-tiempo"></p>
+        <p id="reloj-nota"></p>
+        <div class="fila">
+          <button type="button" class="boton chico" id="empezar-ya">Contar desde ya</button>
+          <button type="button" class="boton chico" id="mas-tiempo">+15 min</button>
+        </div>
+      </div>
+    </section>
+
+    <p id="ocupado" role="status" hidden></p>
+
+    <section id="elegir" hidden>
+      <div id="recetas"></div>
+      <div class="ajuste">
+        <label for="temp">Temperatura</label>
+        <div class="paso">
+          <button type="button" id="temp-menos" aria-label="Bajar medio grado">−</button>
+          <span class="valor"><input id="temp" inputmode="decimal" autocomplete="off"> °C</span>
+          <button type="button" id="temp-mas" aria-label="Subir medio grado">+</button>
+        </div>
+      </div>
+      <div class="ajuste" id="zona-tiempo">
+        <span>Tiempo</span>
+        <div class="paso">
+          <button type="button" id="min-menos" aria-label="Quitar 15 minutos">−</button>
+          <span class="valor" id="min-texto"></span>
+          <button type="button" id="min-mas" aria-label="Agregar 15 minutos">+</button>
+        </div>
+      </div>
+      <button type="button" class="boton principal" id="iniciar" data-orden>Empezar a calentar</button>
+      <button type="button" class="boton principal" id="cambiar-temp" data-orden>Usar esta temperatura</button>
+      <button type="button" class="boton" id="cancelar-cambio">Dejar como está</button>
+    </section>
+
+    <section id="control" hidden>
+      <button type="button" class="boton" id="abrir-cambio" data-orden>Cambiar temperatura</button>
+      <button type="button" class="boton peligro" id="apagar" data-orden>Apagar</button>
+      <p class="nota">El Joule sigue calentando aunque cerrés la app o se aleje el celular. La alarma solo suena con la app abierta.</p>
+    </section>
+  </main>
+
+  <details>
+    <summary>Ayuda y ajustes</summary>
+    <p>Si algo se traba, desenchufá el Joule 10 segundos y volvé a conectar. El botón de arriba del Joule siempre lo apaga.</p>
+    <div class="fila">
+      <button type="button" class="boton chico" id="desconectar">Desconectar</button>
+      <button type="button" class="boton chico" id="olvidar">Borrar emparejamiento</button>
+      <button type="button" class="boton chico" id="copiar-registro">Copiar registro técnico</button>
+    </div>
+    <pre id="registro" aria-label="Registro técnico"></pre>
+  </details>
+</body>
+</html>
